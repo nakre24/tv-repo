@@ -3,8 +3,8 @@
   "items": [
     {
       "title": "Örnek Film (Big Buck Bunny)",
-      "poster": "https://wikimedia.org",
-      "streamUrl": "https://googleapis.com"
+      "poster": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
     }
   ]
 }
