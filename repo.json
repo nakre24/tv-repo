@@ -2,9 +2,9 @@
   "name": "EG Özel TV & Film Reposu",
   "items": [
     {
-      "title": "Örnek Film (Big Buck Bunny)",
+      "title": "Canlı Test Yayını (HD)",
       "poster": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg",
-      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+      "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
     }
   ]
 }
