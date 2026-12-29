@@ -1,49 +1,27 @@
-import json
-import urllib.request
-import re
+name: Otomatik Repo Guncelle
 
-M3U_URL = "https://iptv-org.github.io/iptv/countries/tr.m3u"
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
-req = urllib.request.Request(M3U_URL, headers={'User-Agent': 'Mozilla/5.0'})
-html = urllib.request.urlopen(req).read().decode('utf-8', errors='ignore')
+permissions:
+  contents: write
 
-items = []
-lines = html.splitlines()
-
-for i in range(len(lines)):
-    if lines[i].startswith("#EXTINF"):
-        title = lines[i].split(",")[-1].strip()
-        logo_match = re.search(r'tvg-logo="([^"]+)"', lines[i])
-        group_match = re.search(r'group-title="([^"]+)"', lines[i])
-        
-        poster = logo_match.group(1) if logo_match else ""
-        category = group_match.group(1).split(";")[0] if group_match else "Genel"
-        
-        # İçerik türünü otomatik sınıflandır (tv, movie, series)
-        cat_lower = category.lower()
-        if "movie" in cat_lower or "film" in cat_lower or "sinema" in cat_lower:
-            content_type = "movie"
-        elif "series" in cat_lower or "dizi" in cat_lower:
-            content_type = "series"
-        else:
-            content_type = "tv"
-            
-        if i + 1 < len(lines) and lines[i+1].startswith("http"):
-            stream_url = lines[i+1].strip()
-            items.append({
-                "title": title,
-                "poster": poster,
-                "type": content_type,
-                "category": category,
-                "streamUrl": stream_url
-            })
-
-repo_data = {
-    "name": "EG Özel TV & Film Reposu",
-    "items": items
-}
-
-with open("repo.json", "w", encoding="utf-8") as f:
-    json.dump(repo_data, f, ensure_ascii=False, indent=2)
-
-print(f"Toplam {len(items)} içerik sınıflandırıldı.")
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Botu Calistir
+        run: python bot.py
+      - name: Repo Dosyasini Kaydet
+        run: |
+          git config user.name "GitHub Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add repo.json
+          git commit -m "Otomatik icerik guncellemesi" || exit 0
+          git push
